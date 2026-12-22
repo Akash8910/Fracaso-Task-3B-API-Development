@@ -1,0 +1,57 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.14.10, pytest-9.2.0, pluggy-1.7.0 -- /Users/apple/Desktop/API-Development/Calculator_API/venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/apple/Desktop/API-Development/Calculator_API
+plugins: anyio-4.16.0
+collecting ... collected 41 items
+
+tests/test_calculator.py::test_addition PASSED                           [  2%]
+tests/test_calculator.py::test_subtraction PASSED                        [  4%]
+tests/test_calculator.py::test_multiplication PASSED                     [  7%]
+tests/test_calculator.py::test_division PASSED                           [  9%]
+tests/test_calculator.py::test_percentage PASSED                         [ 12%]
+tests/test_calculator.py::test_square_root PASSED                        [ 14%]
+tests/test_calculator.py::test_power PASSED                              [ 17%]
+tests/test_calculator.py::test_modulus PASSED                            [ 19%]
+tests/test_calculator.py::test_home_endpoint PASSED                      [ 21%]
+tests/test_services.py::test_addition PASSED                             [ 24%]
+tests/test_services.py::test_subtraction PASSED                          [ 26%]
+tests/test_services.py::test_multiplication PASSED                       [ 29%]
+tests/test_services.py::test_division PASSED                             [ 31%]
+tests/test_services.py::test_percentage PASSED                           [ 34%]
+tests/test_services.py::test_square_root PASSED                          [ 36%]
+tests/test_services.py::test_power PASSED                                [ 39%]
+tests/test_services.py::test_modulus PASSED                              [ 41%]
+tests/test_services.py::test_division_by_zero PASSED                     [ 43%]
+tests/test_services.py::test_modulus_by_zero PASSED                      [ 46%]
+tests/test_services.py::test_negative_square_root PASSED                 [ 48%]
+tests/test_services.py::test_negative_base_fractional_power PASSED       [ 51%]
+tests/test_services.py::test_decimal_addition PASSED                     [ 53%]
+tests/test_services.py::test_zero_multiplication PASSED                  [ 56%]
+tests/test_validation.py::test_invalid_binary_inputs[payload0] PASSED    [ 58%]
+tests/test_validation.py::test_invalid_binary_inputs[payload1] PASSED    [ 60%]
+tests/test_validation.py::test_invalid_binary_inputs[payload2] PASSED    [ 63%]
+tests/test_validation.py::test_invalid_binary_inputs[payload3] PASSED    [ 65%]
+tests/test_validation.py::test_invalid_binary_inputs[payload4] PASSED    [ 68%]
+tests/test_validation.py::test_invalid_binary_inputs[payload5] PASSED    [ 70%]
+tests/test_validation.py::test_invalid_binary_inputs[payload6] PASSED    [ 73%]
+tests/test_validation.py::test_invalid_binary_inputs[payload7] PASSED    [ 75%]
+tests/test_validation.py::test_invalid_binary_inputs[payload8] PASSED    [ 78%]
+tests/test_validation.py::test_invalid_binary_inputs[payload9] PASSED    [ 80%]
+tests/test_validation.py::test_invalid_unary_input PASSED                [ 82%]
+tests/test_validation.py::test_missing_unary_input PASSED                [ 85%]
+tests/test_validation.py::test_division_by_zero PASSED                   [ 87%]
+tests/test_validation.py::test_modulus_by_zero PASSED                    [ 90%]
+tests/test_validation.py::test_negative_square_root PASSED               [ 92%]
+tests/test_validation.py::test_unknown_endpoint PASSED                   [ 95%]
+tests/test_validation.py::test_incorrect_http_method PASSED              [ 97%]
+tests/test_validation.py::test_non_finite_result PASSED                  [100%]
+
+=============================== warnings summary ===============================
+venv/lib/python3.14/site-packages/fastapi/testclient.py:1
+  /Users/apple/Desktop/API-Development/Calculator_API/venv/lib/python3.14/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: /Users/apple/Desktop/API-Development/Calculator_API/API_Test_Reports/calculator_test_results.xml -
+======================== 41 passed, 1 warning in 0.22s =========================

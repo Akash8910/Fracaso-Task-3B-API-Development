@@ -1,0 +1,1252 @@
+{
+  "info": {
+    "_postman_id": "9d2e6b31-70e6-4f8a-9b27-3c0cdbb8c821",
+    "name": "Calculator REST API",
+    "description": "Calculator REST API Postman collection. Includes 24 requests across 8 operations with Post-response tests. Collection variable baseUrl defaults to http://127.0.0.1:8001.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "01 - Addition",
+      "item": [
+        {
+          "name": "ADD-001 - Valid addition",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"num1\": 20,\n  \"num2\": 10\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/calculator/add",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "calculator",
+                "add"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Addition result is correct\", function () {",
+                  "  const data = pm.response.json();",
+                  "  pm.expect(data.success).to.eql(true);",
+                  "  pm.expect(data.operation).to.eql(\"add\");",
+                  "  pm.expect(data.result).to.eql(30);",
+                  "});",
+                  "pm.test(\"Response time is under 1000 ms\", function () { pm.expect(pm.response.responseTime).to.be.below(1000); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "ADD-002 - Zero boundary",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"num1\": 0,\n  \"num2\": 0\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/calculator/add",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "calculator",
+                "add"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Zero addition result is correct\", function () {",
+                  "  const data = pm.response.json();",
+                  "  pm.expect(data.success).to.eql(true);",
+                  "  pm.expect(data.operation).to.eql(\"add\");",
+                  "  pm.expect(data.result).to.eql(0);",
+                  "});",
+                  "pm.test(\"Response time is under 1000 ms\", function () { pm.expect(pm.response.responseTime).to.be.below(1000); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "ADD-003 - Missing num1",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"num2\": 10\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/calculator/add",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "calculator",
+                "add"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 400\", function () { pm.response.to.have.status(400); });",
+                  "pm.test(\"Missing num1 is rejected\", function () {",
+                  "  const data = pm.response.json();",
+                  "  pm.expect(data.success).to.eql(false);",
+                  "  pm.expect(data.error.code).to.eql(\"INVALID_INPUT\");",
+                  "  pm.expect(data.error.details[0].field).to.eql(\"body.num1\");",
+                  "});",
+                  "pm.test(\"Response time is under 1000 ms\", function () { pm.expect(pm.response.responseTime).to.be.below(1000); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "02 - Subtraction",
+      "item": [
+        {
+          "name": "SUB-001 - Valid subtraction",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"num1\": 20,\n  \"num2\": 10\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/calculator/subtract",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "calculator",
+                "subtract"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Subtraction result is correct\", function () {",
+                  "  const data = pm.response.json();",
+                  "  pm.expect(data.success).to.eql(true);",
+                  "  pm.expect(data.operation).to.eql(\"subtract\");",
+                  "  pm.expect(data.result).to.eql(10);",
+                  "});",
+                  "pm.test(\"Response time is under 1000 ms\", function () { pm.expect(pm.response.responseTime).to.be.below(1000); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "SUB-002 - Negative result",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"num1\": 0,\n  \"num2\": 10\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/calculator/subtract",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "calculator",
+                "subtract"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Negative subtraction result is correct\", function () {",
+                  "  const data = pm.response.json();",
+                  "  pm.expect(data.success).to.eql(true);",
+                  "  pm.expect(data.operation).to.eql(\"subtract\");",
+                  "  pm.expect(data.result).to.eql(-10);",
+                  "});",
+                  "pm.test(\"Response time is under 1000 ms\", function () { pm.expect(pm.response.responseTime).to.be.below(1000); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "SUB-003 - Missing num2",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"num1\": 20\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/calculator/subtract",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "calculator",
+                "subtract"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 400\", function () { pm.response.to.have.status(400); });",
+                  "pm.test(\"Missing num2 is rejected\", function () {",
+                  "  const data = pm.response.json();",
+                  "  pm.expect(data.success).to.eql(false);",
+                  "  pm.expect(data.error.code).to.eql(\"INVALID_INPUT\");",
+                  "  pm.expect(data.error.details[0].field).to.eql(\"body.num2\");",
+                  "});",
+                  "pm.test(\"Response time is under 1000 ms\", function () { pm.expect(pm.response.responseTime).to.be.below(1000); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "03 - Multiplication",
+      "item": [
+        {
+          "name": "MUL-001 - Valid multiplication",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"num1\": 20,\n  \"num2\": 10\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/calculator/multiply",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "calculator",
+                "multiply"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Multiplication result is correct\", function () {",
+                  "  const data = pm.response.json();",
+                  "  pm.expect(data.success).to.eql(true);",
+                  "  pm.expect(data.operation).to.eql(\"multiply\");",
+                  "  pm.expect(data.result).to.eql(200);",
+                  "});",
+                  "pm.test(\"Response time is under 1000 ms\", function () { pm.expect(pm.response.responseTime).to.be.below(1000); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "MUL-002 - Zero boundary",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"num1\": 20,\n  \"num2\": 0\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/calculator/multiply",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "calculator",
+                "multiply"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Zero multiplication result is correct\", function () {",
+                  "  const data = pm.response.json();",
+                  "  pm.expect(data.success).to.eql(true);",
+                  "  pm.expect(data.operation).to.eql(\"multiply\");",
+                  "  pm.expect(data.result).to.eql(0);",
+                  "});",
+                  "pm.test(\"Response time is under 1000 ms\", function () { pm.expect(pm.response.responseTime).to.be.below(1000); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "MUL-003 - Overflow result",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"num1\": 1e+308,\n  \"num2\": 1e+308\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/calculator/multiply",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "calculator",
+                "multiply"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 400\", function () { pm.response.to.have.status(400); });",
+                  "pm.test(\"Overflow result is rejected\", function () {",
+                  "  const data = pm.response.json();",
+                  "  pm.expect(data.success).to.eql(false);",
+                  "  pm.expect(data.error.code).to.eql(\"INVALID_RESULT\");",
+                  "});",
+                  "pm.test(\"Response time is under 1000 ms\", function () { pm.expect(pm.response.responseTime).to.be.below(1000); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "04 - Division",
+      "item": [
+        {
+          "name": "DIV-001 - Valid division",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"num1\": 20,\n  \"num2\": 10\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/calculator/divide",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "calculator",
+                "divide"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Division result is correct\", function () {",
+                  "  const data = pm.response.json();",
+                  "  pm.expect(data.success).to.eql(true);",
+                  "  pm.expect(data.operation).to.eql(\"divide\");",
+                  "  pm.expect(data.result).to.eql(2);",
+                  "});",
+                  "pm.test(\"Response time is under 1000 ms\", function () { pm.expect(pm.response.responseTime).to.be.below(1000); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "DIV-002 - Division by zero",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"num1\": 20,\n  \"num2\": 0\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/calculator/divide",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "calculator",
+                "divide"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 400\", function () { pm.response.to.have.status(400); });",
+                  "pm.test(\"Division by zero is rejected\", function () {",
+                  "  const data = pm.response.json();",
+                  "  pm.expect(data.success).to.eql(false);",
+                  "  pm.expect(data.error.code).to.eql(\"DIVISION_BY_ZERO\");",
+                  "});",
+                  "pm.test(\"Response time is under 1000 ms\", function () { pm.expect(pm.response.responseTime).to.be.below(1000); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "DIV-003 - Missing num2",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"num1\": 20\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/calculator/divide",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "calculator",
+                "divide"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 400\", function () { pm.response.to.have.status(400); });",
+                  "pm.test(\"Missing num2 is rejected\", function () {",
+                  "  const data = pm.response.json();",
+                  "  pm.expect(data.success).to.eql(false);",
+                  "  pm.expect(data.error.code).to.eql(\"INVALID_INPUT\");",
+                  "  pm.expect(data.error.details[0].field).to.eql(\"body.num2\");",
+                  "});",
+                  "pm.test(\"Response time is under 1000 ms\", function () { pm.expect(pm.response.responseTime).to.be.below(1000); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "05 - Percentage",
+      "item": [
+        {
+          "name": "PER-001 - 20 percent of 200",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"num1\": 20,\n  \"num2\": 200\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/calculator/percentage",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "calculator",
+                "percentage"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Percentage result is correct\", function () {",
+                  "  const data = pm.response.json();",
+                  "  pm.expect(data.success).to.eql(true);",
+                  "  pm.expect(data.operation).to.eql(\"percentage\");",
+                  "  pm.expect(data.result).to.eql(40);",
+                  "});",
+                  "pm.test(\"Response time is under 1000 ms\", function () { pm.expect(pm.response.responseTime).to.be.below(1000); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PER-002 - Zero percentage",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"num1\": 0,\n  \"num2\": 200\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/calculator/percentage",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "calculator",
+                "percentage"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Zero percentage result is correct\", function () {",
+                  "  const data = pm.response.json();",
+                  "  pm.expect(data.success).to.eql(true);",
+                  "  pm.expect(data.operation).to.eql(\"percentage\");",
+                  "  pm.expect(data.result).to.eql(0);",
+                  "});",
+                  "pm.test(\"Response time is under 1000 ms\", function () { pm.expect(pm.response.responseTime).to.be.below(1000); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PER-003 - Invalid input type",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"num1\": \"hello\",\n  \"num2\": 200\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/calculator/percentage",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "calculator",
+                "percentage"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 400\", function () { pm.response.to.have.status(400); });",
+                  "pm.test(\"Invalid percentage input is rejected\", function () {",
+                  "  const data = pm.response.json();",
+                  "  pm.expect(data.success).to.eql(false);",
+                  "  pm.expect(data.error.code).to.eql(\"INVALID_INPUT\");",
+                  "});",
+                  "pm.test(\"Response time is under 1000 ms\", function () { pm.expect(pm.response.responseTime).to.be.below(1000); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "06 - Square Root",
+      "item": [
+        {
+          "name": "SQR-001 - Square root of 64",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"num1\": 64\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/calculator/sqrt",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "calculator",
+                "sqrt"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Square root result is correct\", function () {",
+                  "  const data = pm.response.json();",
+                  "  pm.expect(data.success).to.eql(true);",
+                  "  pm.expect(data.operation).to.eql(\"square_root\");",
+                  "  pm.expect(data.result).to.eql(8);",
+                  "});",
+                  "pm.test(\"Response time is under 1000 ms\", function () { pm.expect(pm.response.responseTime).to.be.below(1000); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "SQR-002 - Square root of zero",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"num1\": 0\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/calculator/sqrt",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "calculator",
+                "sqrt"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Square root of zero is correct\", function () {",
+                  "  const data = pm.response.json();",
+                  "  pm.expect(data.success).to.eql(true);",
+                  "  pm.expect(data.operation).to.eql(\"square_root\");",
+                  "  pm.expect(data.result).to.eql(0);",
+                  "});",
+                  "pm.test(\"Response time is under 1000 ms\", function () { pm.expect(pm.response.responseTime).to.be.below(1000); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "SQR-003 - Negative input",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"num1\": -25\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/calculator/sqrt",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "calculator",
+                "sqrt"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 400\", function () { pm.response.to.have.status(400); });",
+                  "pm.test(\"Negative square root is rejected\", function () {",
+                  "  const data = pm.response.json();",
+                  "  pm.expect(data.success).to.eql(false);",
+                  "  pm.expect(data.error.code).to.eql(\"INVALID_SQUARE_ROOT\");",
+                  "});",
+                  "pm.test(\"Response time is under 1000 ms\", function () { pm.expect(pm.response.responseTime).to.be.below(1000); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "07 - Power",
+      "item": [
+        {
+          "name": "POW-001 - 2 power 3",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"num1\": 2,\n  \"num2\": 3\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/calculator/power",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "calculator",
+                "power"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Power result is correct\", function () {",
+                  "  const data = pm.response.json();",
+                  "  pm.expect(data.success).to.eql(true);",
+                  "  pm.expect(data.operation).to.eql(\"power\");",
+                  "  pm.expect(data.result).to.eql(8);",
+                  "});",
+                  "pm.test(\"Response time is under 1000 ms\", function () { pm.expect(pm.response.responseTime).to.be.below(1000); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POW-002 - Zero exponent",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"num1\": 5,\n  \"num2\": 0\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/calculator/power",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "calculator",
+                "power"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Zero exponent result is correct\", function () {",
+                  "  const data = pm.response.json();",
+                  "  pm.expect(data.success).to.eql(true);",
+                  "  pm.expect(data.operation).to.eql(\"power\");",
+                  "  pm.expect(data.result).to.eql(1);",
+                  "});",
+                  "pm.test(\"Response time is under 1000 ms\", function () { pm.expect(pm.response.responseTime).to.be.below(1000); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POW-003 - Negative exponent",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"num1\": 2,\n  \"num2\": -2\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/calculator/power",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "calculator",
+                "power"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Negative exponent result is correct\", function () {",
+                  "  const data = pm.response.json();",
+                  "  pm.expect(data.success).to.eql(true);",
+                  "  pm.expect(data.operation).to.eql(\"power\");",
+                  "  pm.expect(data.result).to.eql(0.25);",
+                  "});",
+                  "pm.test(\"Response time is under 1000 ms\", function () { pm.expect(pm.response.responseTime).to.be.below(1000); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "08 - Modulus",
+      "item": [
+        {
+          "name": "MOD-001 - 20 modulus 6",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"num1\": 20,\n  \"num2\": 6\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/calculator/modulus",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "calculator",
+                "modulus"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Modulus result is correct\", function () {",
+                  "  const data = pm.response.json();",
+                  "  pm.expect(data.success).to.eql(true);",
+                  "  pm.expect(data.operation).to.eql(\"modulus\");",
+                  "  pm.expect(data.result).to.eql(2);",
+                  "});",
+                  "pm.test(\"Response time is under 1000 ms\", function () { pm.expect(pm.response.responseTime).to.be.below(1000); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "MOD-002 - Negative dividend",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"num1\": -20,\n  \"num2\": 6\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/calculator/modulus",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "calculator",
+                "modulus"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Negative modulus result is correct\", function () {",
+                  "  const data = pm.response.json();",
+                  "  pm.expect(data.success).to.eql(true);",
+                  "  pm.expect(data.operation).to.eql(\"modulus\");",
+                  "  pm.expect(data.result).to.eql(4);",
+                  "});",
+                  "pm.test(\"Response time is under 1000 ms\", function () { pm.expect(pm.response.responseTime).to.be.below(1000); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "MOD-003 - Modulus by zero",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"num1\": 20,\n  \"num2\": 0\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/calculator/modulus",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "calculator",
+                "modulus"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 400\", function () { pm.response.to.have.status(400); });",
+                  "pm.test(\"Modulus by zero is rejected\", function () {",
+                  "  const data = pm.response.json();",
+                  "  pm.expect(data.success).to.eql(false);",
+                  "  pm.expect(data.error.code).to.eql(\"DIVISION_BY_ZERO\");",
+                  "});",
+                  "pm.test(\"Response time is under 1000 ms\", function () { pm.expect(pm.response.responseTime).to.be.below(1000); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:8001",
+      "type": "string"
+    }
+  ]
+}
